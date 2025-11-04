@@ -1,4 +1,4 @@
-package com.movies.api.model;
+package com.movies.api.model.primary;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

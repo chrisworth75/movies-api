@@ -1,0 +1,97 @@
+# Movies GraphQL Schema
+
+type Query {
+    # Search and browse IMDB movies
+    movies(page: Int = 0, size: Int = 50, minRating: Float, minYear: Int): [ImdbMovie!]!
+    searchMovies(query: String!): [ImdbMovie!]!
+    searchByActor(name: String!): [ImdbMovie!]!
+    movie(tconst: String!): ImdbMovie
+
+    # Recommendations
+    recommendations(limit: Int = 20): [ImdbMovie!]!
+    recommendationCount: Int!
+
+    # User's personal lists
+    watchlist: [ImdbMovie!]!
+    watched: [ImdbMovie!]!
+    topRanked: [ImdbMovie!]!
+
+    # Actor and Director ratings
+    actorRatings: [ActorRating!]!
+    directorRatings: [DirectorRating!]!
+}
+
+type Mutation {
+    # Watchlist management
+    addToWatchlist(tconst: String!): ImdbMovie!
+    removeFromWatchlist(tconst: String!): Boolean!
+
+    # Watched movies management
+    markAsWatched(tconst: String!, rating: Float, ranking: Int): ImdbMovie!
+    removeFromWatched(tconst: String!): Boolean!
+
+    # Actor/Director ratings
+    rateActor(imdbId: String!, name: String!, rating: Int!): ActorRating!
+    rateDirector(imdbId: String!, name: String!, rating: Int!): DirectorRating!
+
+    # Recommendations
+    dismissRecommendation(tconst: String!): Boolean!
+}
+
+# Main movie type combining IMDB data with user interactions
+type ImdbMovie {
+    # IMDB core data
+    tconst: String!
+    primaryTitle: String!
+    originalTitle: String
+    startYear: Int
+    runtimeMinutes: Int
+    genres: String
+    averageRating: Float
+    numVotes: Int
+
+    # User interaction status
+    inWatchlist: Boolean!
+    watched: Boolean!
+    personalRating: Float
+    ranking: Int
+
+    # TMDB enrichment data
+    posterUrl: String
+    backdropUrl: String
+
+    # Recommendation data
+    recommendationScore: Float
+    recommendationReason: String
+
+    # Related data (resolved via data loaders)
+    actors: [Person!]!
+    directors: [Person!]!
+    writers: [Person!]!
+}
+
+# Person type (actor, director, writer)
+type Person {
+    imdbId: String!
+    name: String!
+    birthYear: Int
+    deathYear: Int
+    primaryProfession: [String!]
+    knownForTitles: [String!]
+}
+
+# User ratings for actors
+type ActorRating {
+    id: ID!
+    imdbId: String!
+    name: String!
+    rating: Int!
+}
+
+# User ratings for directors
+type DirectorRating {
+    id: ID!
+    imdbId: String!
+    name: String!
+    rating: Int!
+}

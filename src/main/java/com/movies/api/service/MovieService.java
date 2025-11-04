@@ -1,7 +1,7 @@
 package com.movies.api.service;
 
-import com.movies.api.model.Movie;
-import com.movies.api.repository.MovieRepository;
+import com.movies.api.model.primary.Movie;
+import com.movies.api.repository.primary.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

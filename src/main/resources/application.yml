@@ -3,10 +3,19 @@ spring:
     name: movies-api
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5448}/movies
-    username: ${DB_USERNAME:movies}
-    password: ${DB_PASSWORD:movies}
-    driver-class-name: org.postgresql.Driver
+    # Primary datasource: movies-db (user data)
+    primary:
+      jdbc-url: jdbc:postgresql://${MOVIES_DB_HOST:localhost}:${MOVIES_DB_PORT:5448}/movies
+      username: ${MOVIES_DB_USERNAME:movies}
+      password: ${MOVIES_DB_PASSWORD:movies}
+      driver-class-name: org.postgresql.Driver
+
+    # Secondary datasource: imdb-db (reference data)
+    secondary:
+      jdbc-url: jdbc:postgresql://${IMDB_DB_HOST:localhost}:${IMDB_DB_PORT:5450}/imdb
+      username: ${IMDB_DB_USERNAME:imdb}
+      password: ${IMDB_DB_PASSWORD:imdb}
+      driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
@@ -20,6 +29,15 @@ spring:
 server:
   port: 3400
 
+spring.graphql:
+  graphiql:
+    enabled: true
+    path: /graphiql
+  path: /graphql
+  cors:
+    allowed-origins: "*"
+    allowed-methods: GET,POST
+
 management:
   endpoints:
     web:
@@ -28,3 +46,7 @@ management:
   endpoint:
     health:
       show-details: always
+
+omdb:
+  api:
+    key: fb8ec595

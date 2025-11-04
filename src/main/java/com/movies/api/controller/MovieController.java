@@ -1,6 +1,6 @@
 package com.movies.api.controller;
 
-import com.movies.api.model.Movie;
+import com.movies.api.model.primary.Movie;
 import com.movies.api.service.MovieService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
